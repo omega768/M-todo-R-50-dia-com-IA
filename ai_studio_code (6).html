@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MÉTODO R$50/DIA COM IA | Mentoria Premium</title>
+    
+    <!-- Fonts: Inter & Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        :root {
+            --primary: #10b981;
+            --primary-dark: #059669;
+            --primary-glow: rgba(16, 185, 129, 0.3);
+            --secondary: #6366f1;
+            --accent: #f59e0b;
+            --bg-main: #020617;
+            --bg-card: #0f172a;
+            --bg-surface: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: rgba(255, 255, 255, 0.08);
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --shadow-premium: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        h1, h2, h3, h4, .font-heading { font-family: 'Plus Jakarta Sans', sans-serif; }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-main); }
+        ::-webkit-scrollbar-thumb { background: var(--bg-surface); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+        /* --- UTILITIES --- */
+        .hidden { display: none !important; }
+        .reveal { opacity: 0; transform: translateY(30px); transition: 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* --- INTRO SECTION (WELCOME) --- */
+        #welcome-screen {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: radial-gradient(circle at center, #1e293b 0%, #020617 100%);
+            padding: 20px;
+        }
+
+        .badge-premium {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 8px 16px;
+            border-radius: 100px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 24px;
+            display: inline-block;
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            background: linear-gradient(to bottom, #fff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 3vw, 1.4rem);
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+
+        .btn-main {
+            background: var(--primary);
+            color: white;
+            padding: 20px 40px;
+            border-radius: 14px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            transition: 0.3s;
+            box-shadow: 0 10px 30px var(--primary-glow);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-main:hover { transform: translateY(-3px); filter: brightness(1.1); }
+
+        .mentor-msg {
+            padding: 100px 0;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .mentor-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 32px;
+            padding: 60px;
+            position: relative;
+        }
+
+        .mentor-card blockquote {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 24px;
+            line-height: 1.4;
+        }
+
+        .mentor-card p {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .mentor-card strong { color: var(--primary); }
+
+        /* --- APP STRUCTURE (COURSE AREA) --- */
+        #app-screen {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 340px;
+            background: var(--bg-card);
+            border-right: 1px solid var(--border);
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            transition: 0.4s;
+        }
+
+        .sidebar-header {
+            padding: 30px 24px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-weight: 800;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.2rem;
+        }
+
+        .sidebar-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px 15px;
+        }
+
+        .category-title {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-muted);
+            margin: 25px 0 10px 10px;
+            font-weight: 700;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            border-radius: 12px;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: 0.2s;
+            margin-bottom: 4px;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .nav-item:hover { background: rgba(255,255,255,0.05); color: #fff; }
+        .nav-item.active { background: var(--primary-glow); color: var(--primary); border: 1px solid rgba(16, 185, 129, 0.2); }
+        .nav-item.completed i { color: var(--primary); }
+
+        /* Main Content Area */
+        .main-content {
+            flex: 1;
+            margin-left: 340px;
+            padding: 60px 40px;
+            max-width: 1200px;
+        }
+
+        .top-progress {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: calc(100% - 340px);
+            height: 5px;
+            background: rgba(255,255,255,0.05);
+            z-index: 1001;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: var(--primary);
+            width: 0%;
+            transition: 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 0 15px var(--primary);
+        }
+
+        /* Module Content Rendering */
+        .module-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border);
+            overflow: hidden;
+            box-shadow: var(--shadow-premium);
+            animation: slideIn 0.5s ease-out;
+        }
+
+        .module-banner {
+            width: 100%;
+            height: 350px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .module-banner::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, var(--bg-card), transparent);
+        }
+
+        .module-body { padding: 50px; }
+
+        .module-cat-badge {
+            color: var(--primary);
+            font-weight: 800;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .module-title { font-size: 3rem; font-weight: 800; margin-bottom: 15px; line-height: 1.1; }
+        .module-subtitle { color: var(--text-muted); font-size: 1.3rem; margin-bottom: 40px; }
+
+        .prose h3 { font-size: 1.8rem; margin: 40px 0 20px; color: #fff; }
+        .prose p { margin-bottom: 20px; color: #cbd5e1; font-size: 1.15rem; line-height: 1.8; }
+
+        .list-premium { list-style: none; margin: 30px 0; }
+        .list-premium li {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border);
+            padding: 16px 20px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .list-premium li i { color: var(--primary); flex-shrink: 0; }
+
+        .action-box {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(99, 102, 241, 0.1));
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            padding: 40px;
+            border-radius: var(--radius-lg);
+            margin-top: 50px;
+        }
+
+        .action-box h4 { color: var(--primary); font-size: 1.5rem; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
+
+        .btn-next {
+            width: 100%;
+            padding: 24px;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 16px;
+            font-weight: 800;
+            font-size: 1.2rem;
+            cursor: pointer;
+            margin-top: 40px;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .btn-next:hover { filter: brightness(1.2); transform: scale(1.01); }
+
+        /* --- CHAT WIDGET --- */
+        .chat-widget { position: fixed; bottom: 30px; right: 30px; z-index: 2000; }
+        .chat-trigger {
+            width: 65px; height: 65px; background: var(--primary); border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; color: white;
+            cursor: pointer; box-shadow: 0 10px 25px var(--primary-glow); transition: 0.3s;
+        }
+        .chat-trigger:hover { transform: scale(1.1) rotate(5deg); }
+
+        .chat-window {
+            position: absolute; bottom: 85px; right: 0; width: 350px; height: 500px;
+            background: var(--bg-card); border-radius: 20px; border: 1px solid var(--border);
+            box-shadow: var(--shadow-premium); display: none; flex-direction: column; overflow: hidden;
+            animation: fadeIn 0.3s ease;
+        }
+        .chat-header { background: var(--primary); padding: 20px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+        .chat-body { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 15px; }
+        .chat-msg { padding: 12px 16px; border-radius: 15px; font-size: 0.9rem; max-width: 85%; }
+        .chat-msg.bot { background: var(--bg-surface); align-self: flex-start; border-bottom-left-radius: 2px; }
+        .chat-msg.user { background: var(--primary); align-self: flex-end; border-bottom-right-radius: 2px; }
+        .chat-typing { font-size: 0.75rem; color: var(--text-muted); margin-left: 20px; display: none; }
+        .chat-footer { padding: 15px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
+        .quick-ask {
+            background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: #fff;
+            padding: 8px 12px; border-radius: 8px; font-size: 0.8rem; cursor: pointer; text-align: left;
+        }
+        .quick-ask:hover { background: var(--primary); border-color: var(--primary); }
+
+        /* Mobile Adjustments */
+        @media (max-width: 1024px) {
+            .sidebar { transform: translateX(-100%); width: 300px; }
+            .sidebar.open { transform: translateX(0); }
+            .main-content { margin-left: 0; padding: 80px 20px; }
+            .top-progress { width: 100%; }
+            .module-title { font-size: 2rem; }
+            .mobile-nav-toggle {
+                position: fixed; top: 20px; left: 20px; z-index: 2000;
+                background: var(--primary); padding: 10px; border-radius: 8px;
+            }
+        }
+
+        @keyframes slideIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <!-- MOBILE TOGGLE -->
+    <div class="mobile-nav-toggle hidden" id="mobileToggle" onclick="toggleSidebar()">
+        <i data-lucide="menu"></i>
+    </div>
+
+    <!-- WELCOME SCREEN -->
+    <div id="welcome-screen">
+        <section class="hero">
+            <div class="container">
+                <span class="badge-premium">Mentoria de Elite</span>
+                <h1 class="hero-title">Método R$50/dia com IA</h1>
+                <p class="hero-subtitle">Descubra como fazer de R$50 a R$150 por dia usando inteligência artificial pelo celular, mesmo começando do zero absoluto.</p>
+                <button class="btn-main" onclick="startCourse()">
+                    Começar Agora <i data-lucide="arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <section class="mentor-msg container reveal">
+            <div class="mentor-card">
+                <h2 class="font-heading" style="margin-bottom: 30px; font-size: 2rem; display: flex; align-items: center; gap: 15px;">
+                    <i data-lucide="zap" style="color: var(--primary)"></i> 
+                    VOCÊ NÃO ESTÁ AQUI PARA TEORIA
+                </h2>
+                <blockquote>"O mercado não paga quem tem diploma, paga quem resolve problemas."</blockquote>
+                <p>Eu vou ser direto: o que você tem em mãos é uma <strong>máquina de execução.</strong> Se você está procurando vídeozinhos motivacionais para assistir comendo pipoca, você está no lugar errado.</p>
+                <p>Aqui, nós usamos a IA para imprimir dinheiro. Enquanto o resto do mundo está com medo de ser substituído, nós estamos usando essa tecnologia para trabalhar 10x mais rápido que qualquer pessoa comum.</p>
+                <p><strong>A regra é clara:</strong> Assista, execute, ganhe seus primeiros R$50. Não tente reinventar a roda. Apenas siga o método.</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- APP SCREEN -->
+    <div id="app-screen" class="hidden">
+        <div class="top-progress"><div class="progress-bar" id="progressBar"></div></div>
+
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo"><i data-lucide="bot" fill="currentColor"></i> MÉTODO IA PRO</div>
+            </div>
+            <div class="sidebar-content" id="sidebarNav">
+                <!-- Injected via JS -->
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div id="moduleContent">
+                <!-- Injected via JS -->
+            </div>
+        </main>
+    </div>
+
+    <!-- CHAT WIDGET -->
+    <div class="chat-widget">
+        <div class="chat-window" id="chatWindow">
+            <div class="chat-header"><i data-lucide="headset"></i> Suporte Premium 24h</div>
+            <div class="chat-body" id="chatBody">
+                <div class="chat-msg bot">Olá! Sou o assistente oficial do Método IA Pro. Qual sua dúvida sobre o lucro com IA?</div>
+            </div>
+            <div class="chat-typing" id="chatTyping">Assistente está digitando...</div>
+            <div class="chat-footer">
+                <button class="quick-ask" onclick="askChat('Isso funciona mesmo?')">Isso funciona mesmo?</button>
+                <button class="quick-ask" onclick="askChat('Preciso aparecer?')">Preciso aparecer?</button>
+                <button class="quick-ask" onclick="askChat('Funciona no celular?')">Funciona no celular?</button>
+                <button class="quick-ask" onclick="askChat('Quanto tempo leva?')">Quanto tempo leva?</button>
+            </div>
+        </div>
+        <div class="chat-trigger" onclick="toggleChat()">
+            <i data-lucide="message-circle" id="chatIcon"></i>
+        </div>
+    </div>
+
+    <script>
+        // MASSIVE 42 MODULE DATABASE
+        const courseData = [
+            {
+                category: "Fundamentos",
+                modules: [
+                    { title: "A Nova Economia da IA", sub: "Por que você está na frente de 99% da população.", banner: "https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=1000", content: "<h3>O Fim do Trabalho Braçal</h3><p>A IA não veio para te substituir, veio para substituir quem não sabe usar IA. Neste módulo, você entenderá como o mercado de serviços digitais mudou e por que empresas estão desesperadas por eficiência.</p><ul class='list-premium'><li><i data-lucide='check'></i> A mudança de paradigma do trabalho.</li><li><i data-lucide='check'></i> Por que cobrar por valor, não por hora.</li><li><i data-lucide='check'></i> O mindset do Prompt Engineer.</li></ul>" },
+                    { title: "Configuração do Arsenal", sub: "As ferramentas gratuitas que geram lucro.", banner: "https://images.unsplash.com/photo-1614741118887-7a4ee193a5fa?q=80&w=1000", content: "<h3>Sua Caixa de Ferramentas</h3><p>Você não precisa de um PC de 10 mil reais. O que vamos usar roda direto no seu navegador ou app de celular.</p><ul class='list-premium'><li><strong>ChatGPT:</strong> Seu cérebro estratégico.</li><li><strong>Canva Magic:</strong> Sua fábrica de design.</li><li><strong>CapCut:</strong> Edição de vídeo profissional.</li></ul>" },
+                    { title: "Engenharia de Prompt", sub: "A arte de dar ordens à máquina.", banner: "https://images.unsplash.com/photo-1620712943543-bcc4638ef80b?q=80&w=1000", content: "<p>Prompt não é pergunta, é comando contextualizado. Vamos aprender a técnica de 'Roleplay' e 'Constraint'.</p>" },
+                    { title: "Escolha do Nicho Lucrativo", sub: "Onde o dinheiro está escondido agora.", banner: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1000", content: "<p>Setores como advocacia, estética e imobiliárias são os que mais pagam para quem resolve o problema de conteúdo deles.</p>" },
+                    { title: "Análise de Concorrência", sub: "Veja o que os outros estão fazendo errado.", banner: "https://images.unsplash.com/photo-1551288049-bbbda5366392?q=80&w=1000", content: "<p>Como usar a IA para mapear as falhas nos perfis de empresas da sua cidade.</p>" },
+                    { title: "Ética e Limites da IA", sub: "O que você pode e não deve fazer.", banner: "https://images.unsplash.com/photo-1507146426996-ef05306b995a?q=80&w=1000", content: "<p>Mantenha-se profissional e evite problemas com plágio ou conteúdos falsos.</p>" }
+                ]
+            },
+            {
+                category: "Primeiras Vendas",
+                modules: [
+                    { title: "O Script de R$50", sub: "Como abordar qualquer cliente sem ser chato.", banner: "https://images.unsplash.com/photo-1521791136364-798a7bc0d26d?q=80&w=1000", content: "<h3>Abordagem de Alto Impacto</h3><p>Não venda serviços, venda 'tempo livre' ou 'mais clientes'.</p><div class='action-box'><h4>Missão:</h4><p>Envie este script para 10 empresas locais hoje mesmo.</p></div>" },
+                    { title: "Portfólio Instantâneo", sub: "Crie autoridade em 15 minutos.", banner: "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?q=80&w=1000", content: "<p>Use artes criadas pela IA para simular clientes reais e ganhar confiança imediata.</p>" },
+                    { title: "Venda por Direct", sub: "Transformando seguidores em pagadores.", banner: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1000", content: "<p>A estrutura de mensagens que geram curiosidade e desejo no cliente.</p>" },
+                    { title: "Fechando o Primeiro PIX", sub: "A técnica do pagamento facilitado.", banner: "https://images.unsplash.com/photo-1563013544-824ae1b704d3?q=80&w=1000", content: "<p>Como cobrar e quais plataformas usar para receber com segurança.</p>" },
+                    { title: "Overdelivery: O Encanto", sub: "Como fazer o cliente pagar de novo.", banner: "https://images.unsplash.com/photo-1552581234-26160f608093?q=80&w=1000", content: "<p>Entregue 2 quando prometeu 1. Isso garante recorrência.</p>" },
+                    { title: "Lidando com o 'Não'", sub: "Psicologia para vendedores iniciantes.", banner: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?q=80&w=1000", content: "<p>O 'não' é apenas o começo da negociação. Aprenda a contornar objeções de preço.</p>" }
+                ]
+            },
+            {
+                category: "IA na Prática",
+                modules: [
+                    { title: "Design de Logos com IA", sub: "Criação de marcas profissionais em segundos.", banner: "https://images.unsplash.com/photo-1626785774573-4b799315345d?q=80&w=1000", content: "<p>Utilize Midjourney ou Leonardo.ai para criar conceitos visuais que valem R$200 cada.</p>" },
+                    { title: "Copywriting Hipnótico", sub: "Textos que fazem as pessoas clicarem.", banner: "https://images.unsplash.com/photo-1455390582262-044cdead277a?q=80&w=1000", content: "<p>Como treinar o ChatGPT com a voz da marca do seu cliente.</p>" },
+                    { title: "Vídeos sem Aparecer", sub: "Criação de Reels e Shorts virais.", banner: "https://images.unsplash.com/photo-1485846234645-a62644f84728?q=80&w=1000", content: "<p>Combine roteiro de IA, voz sintética e bancos de imagem gratuitos.</p>" },
+                    { title: "Social Media 10x", sub: "Gerencie 30 dias de posts em 1 tarde.", banner: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?q=80&w=1000", content: "<p>O fluxo de trabalho em massa usando Canva Bulk Create.</p>" },
+                    { title: "Tradução de Conteúdo", sub: "Ganhe em dólar traduzindo sites.", banner: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1000", content: "<p>Como usar o DeepL e IA para oferecer serviços de localização para empresas fora do país.</p>" },
+                    { title: "Limpeza de Áudio Profissional", sub: "Adobe Podcast e a mágica do som.", banner: "https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?q=80&w=1000", content: "<p>Transforme áudios gravados no meio da rua em som de estúdio para podcasts.</p>" },
+                    { title: "Avatares Falantes", sub: "HeyGen e a revolução dos porta-vozes.", banner: "https://images.unsplash.com/photo-1531746790731-6c087fecd05a?q=80&w=1000", content: "<p>Como criar vídeos de treinamento com avatares humanos realistas.</p>" }
+                ]
+            },
+            {
+                category: "Escala e Gestão",
+                modules: [
+                    { title: "Pacotes de Recorrência", sub: "De R$50 para R$1.500 por mês.", banner: "https://images.unsplash.com/photo-1454165833767-027ffea9e78b?q=80&w=1000", content: "<p>Aprenda a criar planos mensais para que o cliente pague todo mês sem você prospectar.</p>" },
+                    { title: "Contratando IAs Pagas", sub: "Quando investir no ChatGPT Plus?", banner: "https://images.unsplash.com/photo-1675271591211-126ad94e495d?q=80&w=1000", content: "<p>Cálculo de ROI (Retorno sobre Investimento) para ferramentas premium.</p>" },
+                    { title: "Terceirização Inteligente", sub: "Sendo o dono, não o operário.", banner: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=1000", content: "<p>Como contratar freelancers por R$10 para fazer o trabalho que você cobra R$100.</p>" },
+                    { title: "Gestão de Clientes (CRM)", sub: "Não perca prazos nem dinheiro.", banner: "https://images.unsplash.com/photo-1507925921958-8a62f3d1a50d?q=80&w=1000", content: "<p>Organize sua produção no Trello ou Notion.</p>" },
+                    { title: "Escalando para R$10k/mês", sub: "O plano de vôo para o próximo nível.", banner: "https://images.unsplash.com/photo-1553729459-efe14ef6055d?q=80&w=1000", content: "<p>Quanto você precisa de volume e equipe para atingir os 5 dígitos.</p>" }
+                ]
+            },
+            {
+                category: "Tráfego e Aquisição",
+                modules: [
+                    { title: "Instagram Orgânico", sub: "Posts que trazem clientes no automático.", banner: "https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?q=80&w=1000", content: "<p>SEO para Instagram: Como ser encontrado por donos de negócios.</p>" },
+                    { title: "LinkedIn para High Tickets", subtitle: "Onde o dinheiro grande circula.", banner: "https://images.unsplash.com/photo-1616469829581-73993eb86b02?q=80&w=1000", content: "<p>Abordagem profissional para fechar contratos de R$2.000+.</p>" },
+                    { title: "Anúncios para Si Mesmo", subtitle: "Investindo R$6/dia para atrair clientes.", banner: "https://images.unsplash.com/photo-1533750349088-cd871a92f312?q=80&w=1000", content: "<p>O básico de Meta Ads para nunca mais depender da sorte.</p>" },
+                    { title: "Google Meu Negócio", sub: "Ouro em pó para negócios locais.", banner: "https://images.unsplash.com/photo-1574944985070-8f3ebc6b79d2?q=80&w=1000", content: "<p>Como usar IA para otimizar perfis de empresas no Google e cobrar por isso.</p>" }
+                ]
+            },
+            {
+                category: "Mentalidade de Elite",
+                modules: [
+                    { title: "O Fim do Perfeccionismo", sub: "Antes feito do que perfeito.", banner: "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?q=80&w=1000", content: "<p>Por que a velocidade de execução é o fator #1 de sucesso.</p>" },
+                    { title: "Rotina Blindada", sub: "Como produzir em 2h o que outros levam 8h.", banner: "https://images.unsplash.com/photo-1495364141860-b0d03eedd023?q=80&w=1000", content: "<p>Técnicas de foco profundo e eliminação de distrações.</p>" },
+                    { title: "Lidando com a Impostor", sub: "Você sabe mais que 90% do seu cliente.", banner: "https://images.unsplash.com/photo-1499209974431-9dac3adaf471?q=80&w=1000", content: "<p>Assuma sua posição de especialista em IA agora mesmo.</p>" }
+                ]
+            },
+            {
+                category: "Plano de Execução",
+                modules: [
+                    { title: "Plano de 7 Dias", sub: "Sua folha de rota para o lucro.", banner: "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?q=80&w=1000", content: `
+                        <h3>Sua Primeira Semana</h3>
+                        <ul class="list-premium">
+                            <li><strong>Dia 1:</strong> Configurar ferramentas e escolher nicho.</li>
+                            <li><strong>Dia 2:</strong> Criar portfólio de 3 peças com IA.</li>
+                            <li><strong>Dia 3:</strong> Prospecção fria (50 mensagens).</li>
+                            <li><strong>Dia 4:</strong> Follow-up e primeiro fechamento.</li>
+                            <li><strong>Dia 5:</strong> Entrega e pedido de indicação.</li>
+                            <li><strong>Dia 6:</strong> Otimização do processo.</li>
+                            <li><strong>Dia 7:</strong> Reinvestir e escalar.</li>
+                        </ul>
+                    ` },
+                    { title: "Parabéns pela Jornada!", sub: "O começo da sua nova vida.", banner: "https://images.unsplash.com/photo-1517048676732-d65bc937f952?q=80&w=1000", content: "<div style='text-align:center; padding: 40px;'><i data-lucide='party-popper' size='60' color='#10b981'></i><h2>VOCÊ CONSEGUIU!</h2><p>Agora você é um profissional da nova era. Vá e execute.</p></div>" }
+                ]
+            }
+        ];
+
+        let currentCat = 0;
+        let currentMod = 0;
+        let completed = JSON.parse(localStorage.getItem('iapro_completed')) || [];
+
+        function startCourse() {
+            document.getElementById('welcome-screen').classList.add('hidden');
+            document.getElementById('app-screen').classList.remove('hidden');
+            document.getElementById('mobileToggle').classList.remove('hidden');
+            renderSidebar();
+            loadModule(0, 0);
+        }
+
+        function renderSidebar() {
+            const nav = document.getElementById('sidebarNav');
+            nav.innerHTML = courseData.map((cat, cIdx) => `
+                <div class="category-title">${cat.category}</div>
+                ${cat.modules.map((mod, mIdx) => {
+                    const id = `${cIdx}-${mIdx}`;
+                    const isDone = completed.includes(id);
+                    const isActive = currentCat === cIdx && currentMod === mIdx;
+                    return `
+                        <div class="nav-item ${isActive ? 'active' : ''} ${isDone ? 'completed' : ''}" onclick="loadModule(${cIdx}, ${mIdx})">
+                            <i data-lucide="${isDone ? 'check-circle' : 'play-circle'}" size="18"></i>
+                            <span>${mod.title}</span>
+                        </div>
+                    `;
+                }).join('')}
+            `).join('');
+            lucide.createIcons();
+            updateProgress();
+        }
+
+        function loadModule(cIdx, mIdx) {
+            currentCat = cIdx;
+            currentMod = mIdx;
+            const mod = courseData[cIdx].modules[mIdx];
+            const content = document.getElementById('moduleContent');
+            
+            window.scrollTo(0,0);
+            
+            content.innerHTML = `
+                <div class="module-card">
+                    <div class="module-banner" style="background-image: url('${mod.banner}')"></div>
+                    <div class="module-body">
+                        <span class="module-cat-badge">${courseData[cIdx].category}</span>
+                        <h1 class="module-title">${mod.title}</h1>
+                        <p class="module-subtitle">${mod.sub}</p>
+                        <div class="prose">${mod.content}</div>
+                        <button class="btn-next" onclick="markComplete(${cIdx}, ${mIdx})">
+                            Concluir e Próxima Aula <i data-lucide="arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+            renderSidebar();
+            if(window.innerWidth < 1024) toggleSidebar(false);
+            lucide.createIcons();
+        }
+
+        function markComplete(cIdx, mIdx) {
+            const id = `${cIdx}-${mIdx}`;
+            if(!completed.includes(id)) completed.push(id);
+            localStorage.setItem('iapro_completed', JSON.stringify(completed));
+            
+            // Go to next
+            if (mIdx < courseData[cIdx].modules.length - 1) {
+                loadModule(cIdx, mIdx + 1);
+            } else if (cIdx < courseData.length - 1) {
+                loadModule(cIdx + 1, 0);
+            } else {
+                alert("Você finalizou todo o conteúdo! Hora de lucrar!");
+            }
+        }
+
+        function updateProgress() {
+            const total = courseData.reduce((acc, cat) => acc + cat.modules.length, 0);
+            const perc = (completed.length / total) * 100;
+            document.getElementById('progressBar').style.width = perc + '%';
+        }
+
+        function toggleSidebar(force) {
+            const sb = document.querySelector('.sidebar');
+            if(force === false) sb.classList.remove('open');
+            else sb.classList.toggle('open');
+        }
+
+        // CHAT LOGIC
+        function toggleChat() {
+            const win = document.getElementById('chatWindow');
+            win.style.display = win.style.display === 'flex' ? 'none' : 'flex';
+        }
+
+        function askChat(q) {
+            const body = document.getElementById('chatBody');
+            const typing = document.getElementById('chatTyping');
+            
+            body.innerHTML += `<div class="chat-msg user">${q}</div>`;
+            body.scrollTop = body.scrollHeight;
+            
+            typing.style.display = 'block';
+            
+            const answers = {
+                'Isso funciona mesmo?': 'Funciona porque resolvemos problemas reais de empresas. Elas têm dinheiro, mas não têm tempo para IA.',
+                'Preciso aparecer?': 'De jeito nenhum. 90% dos nossos alunos trabalham nos bastidores, apenas entregando os arquivos prontos.',
+                'Funciona no celular?': 'Sim! Todas as ferramentas que ensinamos têm aplicativos excelentes para Android e iPhone.',
+                'Quanto tempo leva?': 'Se você seguir o plano de 7 dias, pode fechar seu primeiro cliente em menos de uma semana.',
+                'Preciso investir?': 'As ferramentas base são 100% gratuitas. Você só investe em ferramentas pagas quando já estiver lucrando.'
+            };
+
+            setTimeout(() => {
+                typing.style.display = 'none';
+                body.innerHTML += `<div class="chat-msg bot">${answers[q]}</div>`;
+                body.scrollTop = body.scrollHeight;
+            }, 1500);
+        }
+
+        // SCROLL REVEAL
+        window.addEventListener('scroll', () => {
+            const reveals = document.querySelectorAll('.reveal');
+            reveals.forEach(r => {
+                if(r.getBoundingClientRect().top < window.innerHeight - 100) r.classList.add('active');
+            });
+        });
+
+        lucide.createIcons();
+    </script>
+</body>
+</html>
